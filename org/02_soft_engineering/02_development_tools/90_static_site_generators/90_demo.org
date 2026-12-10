@@ -148,7 +148,6 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     [[https://orgmode.org/]]
 *** id (link to org file by ID property)
     search org file for Headline has ID property "ox-hugo"
-    [[id:ox-hugo]]
 * \TODO Items
 ** TODO Headline has TODO
 ** TODO TODO dependencies
