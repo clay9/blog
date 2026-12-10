@@ -57,6 +57,7 @@
 
 ** ox-hugo ShortCdoe 导出逻辑
 *** Org 文字类型Block -> Markdown
+    =example=, =quote= 后的参数会被ox-hugo 舍弃.
     Org Block:
     #+begin_src org
       ,#+begin_quote
@@ -72,6 +73,7 @@
     #+end_src
 
 *** Org 代码类型Block -> Markdown
+    =src= 后的参数支持有限, 除了代码类型、高亮行数之外, 大部分也会被ox-hugo 舍弃.
     Org Block:
     #+begin_src org
       #+begin_src sh
@@ -90,6 +92,7 @@
     这里的Org 自定义类型是为了匹配Markdown 中的单标签, 成对标签.
 
     1. 单标签
+       不支持参数设置
        Org:
        #+begin_src org
          ,#+begin_export hugo
@@ -101,12 +104,15 @@
        #+begin_src md
        {{< myshortcode >}}
        #+end_src
-
     2. 成对标签, 内容可被Markdown 继续解析
+       参数需要通过 =#+attr_shortcode= 进行传递.
+       =#+attr_shortcode= 支持named arg 和positional name.
+
        Org:
        #+begin_src org
          ,#+hugo_paired_shortcodes: %myshortcode
 
+         ,#+attr_shortcode: argval1 "arg val 2"
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
@@ -114,7 +120,7 @@
 
        MarkDown:
        #+begin_src md
-       {{% myshortcode %}}
+       {{% myshortcode argval1 "arg val 2" %}}
        content
        {{% /myshortcode %}}
        #+end_src
@@ -123,6 +129,7 @@
        #+begin_src org
          ,#+hugo_paired_shortcodes: myshortcode
 
+         ,#+attr_shortcode: :arg1 foo bar :arg2 color: red; text-align: center;
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
@@ -130,7 +137,7 @@
 
        MarkDown:
        #+begin_src md
-       {{< myshortcode >}}
+       {{< myshortcode arg1="foo bar" arg2="color:red; text-align: center;" >}}
        content
        {{< /myshortcode >}}
        #+end_src
