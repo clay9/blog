@@ -71,11 +71,11 @@
 -----
 *** Org 代码类型Block -> Markdown
     Org Block:
-    #+begin_src org
-      ,#+begin_src sh
+    #+begin_example
+      #+begin_src sh
       content
-      ,#+end_src
-    #+end_src
+      #+end_src
+    #+end_example
 
     Markdown:
     #+begin_example
@@ -91,11 +91,11 @@
 
     1. 单标签
        Org:
-       #+begin_src org
-         ,#+begin_export hugo
+       #+begin_example
+         #+begin_export hugo
          {{< myshortcode >}}
-         ,#+end_export
-       #+end_src
+         #+end_export
+       #+end_example
 
        Markdown:
        #+begin_example
@@ -104,13 +104,13 @@
 
     2. 成对标签, 内容可被Markdown 继续解析
        Org:
-       #+begin_src org
+       #+begin_example
          ,#+hugo_paired_shortcodes: %myshortcode
 
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
-       #+end_src
+       #+end_example
 
        MarkDown:
        #+begin_example
@@ -120,13 +120,13 @@
        #+end_example
     3. 成对标签, 内部不可被Markdown 继续解析
        Org:
-       #+begin_src org
+       #+begin_example
          ,#+hugo_paired_shortcodes: myshortcode
 
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
-       #+end_src
+       #+end_example
 
        MarkDown:
        #+begin_example
