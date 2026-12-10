@@ -8,14 +8,12 @@
   Hugo 可以将markdown 语言转为html, 并且有丰富的主题外观, 使我们可以专注文章本身.
 
   -----
-
 * 优势
   静态网站生成器功能都比较接近, 选择Hugo 的原因只要有:
   1. 有丰富的主题
   2. 与Github action 结合比较好, 无须在本地搭建Hugo 运行环境
 
 -----
-
 * 使用
   Hugo 的配置非常简单, 可以参考[[https://github.com/clay9/clay9.github.io/blob/master/config.toml][config.toml]]
   Github action的配置, 可以参考[[https://github.com/clay9/clay9.github.io/blob/master/.github/workflows/gh-pages.yml][gh-pages.yml]]
@@ -30,7 +28,6 @@
   #+end_hint
 
 -----
-
 * 概念
 ** Menu、Section 与 Bundle
    |         | desc                                            |
@@ -43,7 +40,6 @@
    |---------+-------------------------------------------------|
 
 -----
-
 * 主题: Book theme
   Hugo book theme 的file-tree-menu (这里的file-tree-menu 不是上面的menu)
   #+begin_example
@@ -79,6 +75,8 @@
          指向clay9.github.io 的CNAME即可
 
       [[file:record.png]]
+
+-----
 ** 空行
    默认的空行没有截断, 导致下面的内容会输出为: AAABBB
    #+begin_example
@@ -104,6 +102,7 @@
    两种方案选一个即可, 推荐配置ox-hugo
    #+end_hint
 
+-----
 ** 无法发布今天的blog
    buildFuture: hugo
    date导致的发布时间问题. 与github(美国时间)有时差, 导致发布的贴子无法立刻查看.

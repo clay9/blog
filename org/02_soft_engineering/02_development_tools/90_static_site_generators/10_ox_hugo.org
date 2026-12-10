@@ -1,7 +1,7 @@
 #+title: ox-hugo
 
 * 为什么需要ox-hugo
-  Hugo 虽然把org 作为一等内容格式, 但Hugo 对org 的支持不够好.
+  Hugo 虽然把org 作为一等内容格式, 但对org 的支持不够好.
   Hugo 中org 解析器只有下面两种:
   1. Go-org
   2. Pandoc
@@ -10,7 +10,7 @@
   Hugo 使用 Pandoc, 需要进行额外配置. 未使用, 暂不评价.
 
   而且Hugo 主题大部分只支持Markdown, 综上考虑, 这里引入ox-hugo.
-  通过ox-hugo 把org 转为markdown, 再使用Hugo/Hugo Theme
+  通过ox-hugo 把org 转为markdown, 再使用Hugo
 
 -----
 
@@ -20,28 +20,28 @@
 ** Markdown 中的代码块与ShortCode 格式
    Hugo 和Hugo theme 中的ShortCode 就是Markdown 中的ShortCode. 主要有下面四类:
    - fenced code block
-     #+begin_example
+     #+begin_src md
      ```            // markdown 语法, 开始block
      content        // block 内容
      ```            // block 结束
-     #+end_example
+     #+end_src
    - 单标签
      #+begin_src md
        {{< myshortcode >}}
      #+end_src
    - 成对标签, 内容可被Markdown 继续解析
-     #+begin_example
+     #+begin_src md
        {{% details %}}
        ### 可被再解析
        {{% /details %}}
-     #+end_example
+     #+end_src
    - 成对标签, 内容不可被Markdown 继续解析
-     #+begin_example
+     #+begin_src md
        {{< columns >}}
        {{< tab "Tab1" >}}Tab1 内容{{< /tab >}}
        {{< tab "Tab2" >}}Tab2 内容{{< /tab >}}
        {{< /columns >}}
-     #+end_example
+     #+end_src
 
 -----
 ** Org 中的ShortCode 格式
@@ -87,7 +87,6 @@
 -----
 *** Org 自定义类型 -> Markdown
     这里的Org 自定义类型是为了匹配Markdown 中的单标签, 成对标签.
-
 
     1. 单标签
        Org:
