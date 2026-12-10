@@ -12,7 +12,7 @@
   而且Hugo 主题大部分只支持Markdown, 综上考虑, 这里引入ox-hugo.
   通过ox-hugo 把org 转为markdown, 再使用Hugo
 
------
+
 
 * ox-hugo 图片导出逻辑
   [[file:ox-hugo-export.png]]
@@ -43,7 +43,7 @@
        {{< /columns >}}
      #+end_src
 
------
+
 ** Org 中的ShortCode 格式
    ShortCode 在Org 中被叫做Block, 主要有:
    - 文字类型的, 比如 =center=, =example=, =quote= 等
@@ -51,7 +51,7 @@
    - Html 类型的. 很少使用, 不介绍
    - 自定义类型
 
------
+
 ** ox-hugo ShortCdoe 导出逻辑
 *** Org 文字类型Block -> Markdown
     Org Block:
@@ -68,7 +68,7 @@
       ```
     #+end_example
 
------
+
 *** Org 代码类型Block -> Markdown
     Org Block:
     #+begin_example
@@ -84,7 +84,7 @@
       ```
     #+end_example
 
------
+
 *** Org 自定义类型 -> Markdown
     这里的Org 自定义类型是为了匹配Markdown 中的单标签, 成对标签.
 
@@ -157,7 +157,7 @@
    | youtube   | YouTube链接      |                 |
    |-----------+------------------+-----------------|
 
------
+
 
 ** hugo book支持的代码块
    : 如果代码块同时被 hugo解析器 与 hugo book支持, 应该是hugo book的会覆盖hugo解析器效果

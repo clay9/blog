@@ -7,7 +7,7 @@
 下个状态: 使用metrics, traces
 #+end_hint
 
------
+
 
 *  总览
   alloy 负责收集, loki 负责存储日志, grafana 负责展示

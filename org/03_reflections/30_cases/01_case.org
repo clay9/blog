@@ -9,7 +9,7 @@
   - RoomService
     player.gate_service_id, player.actor_service_id
 
-    -----
+
   其中GateService 产生事件:
   1. UserSessionConnected
   2. UserSessionClosed
@@ -25,7 +25,7 @@
   ActorService 负责更新
   GateService 中的player.room_service_id
   RoomService 中的player.gate_service_id
------
+
 * 问题描述
   从单个Service 角度来看, 还好:
   - GateService : 我产生Session 事件; 需要维护player.room_service_id

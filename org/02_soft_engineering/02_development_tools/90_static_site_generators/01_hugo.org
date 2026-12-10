@@ -12,7 +12,7 @@
   1. 有丰富的主题
   2. 与Github action 结合比较好, 无须在本地搭建Hugo 运行环境
 
-  -----
+
 * 使用
   Hugo 的配置非常简单, 可以参考[[https://github.com/clay9/clay9.github.io/blob/master/config.toml][config.toml]]
   Github action的配置, 可以参考[[https://github.com/clay9/clay9.github.io/blob/master/.github/workflows/gh-pages.yml][gh-pages.yml]]
@@ -26,7 +26,7 @@
   我们只需要维护blog 文件, 执行流程交给Github Action
   #+end_hint
 
-  -----
+
 * 概念
 ** Menu、Section 与 Bundle
    |         | desc                                            |
@@ -38,7 +38,7 @@
    | bundle  | 文件资源的管理方式, 只能是index.md 或 _index.md |
    |---------+-------------------------------------------------|
 
-   -----
+
 * 主题: Book theme
   Hugo book theme 的file-tree-menu (这里的file-tree-menu 不是上面的menu)
   #+begin_example
@@ -57,7 +57,7 @@
   当前版本v0.16.0 有bug: 如果assets/icons 中的svg 图片是多path 的, 会导致编译失败
   #+end_hint
 
-  -----
+
 * Q & A
 ** 自定义域名
    实现子域名www.test.com 与 test.com均可访问
@@ -75,7 +75,7 @@
 
       [[file:record.png]]
 
-   -----
+
 ** 空行
    默认的空行没有截断, 导致下面的内容会输出为: AAABBB
    #+begin_example
@@ -101,7 +101,7 @@
    两种方案选一个即可, 推荐配置ox-hugo
    #+end_hint
 
-   -----
+
 ** 无法发布今天的blog
    buildFuture: hugo
    date导致的发布时间问题. 与github(美国时间)有时差, 导致发布的贴子无法立刻查看.

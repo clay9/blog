@@ -68,7 +68,7 @@
   而刷leetcode 10道题, 这种就是project. 其终止条件为10 道题.
   #+end_hint
 
-  -----
+
   GTD使用capture - refile - reflect来管理project/task.
   1. 快速capture 到 inbox file, 不打断当前思路
   2. 自动refile, inbox file 中的project/task 自动refile 到 task file / project file
@@ -76,5 +76,5 @@
      - 按时间刻度回顾
      - 按project/task 回顾
 
-  -----
+
   很多工具都可以实现GTD, 现在使用的是org-agenda

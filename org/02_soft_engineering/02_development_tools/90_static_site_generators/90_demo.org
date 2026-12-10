@@ -10,7 +10,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     third level content
 *** Third level heading 02
 
------
+
 
 ** Plain Lists
 *** Unordered list
@@ -25,7 +25,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     + 2222
     + 3333
 
------
+
 *** Ordered list
     start with "."
     1. one
@@ -38,13 +38,13 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     2) 2222
     3) 3333
 
------
+
 
 *** Description list (Unordered list)
     - Elijah Wood :: He plays Frodo
     - Sean Astin :: He plays Sam, Frodo's friend
 
------
+
 
 ** Drawers
    before the drawer
@@ -53,7 +53,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    :end:
    after the drawer
 
------
+
 ** Block
    org 中的block 即是 md中的shortcodes.[[#shortcode][参考shortcode]]
 
@@ -68,7 +68,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    |------+-------+-------|
    | abdc |       |       |
 
------
+
 
 ** Column Width and Alignment
    |---+---------------------+--------|
@@ -78,7 +78,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    | 3 | this is a long text | column |
    |---+---------------------+--------|
 
------
+
 
 ** Column Groups
    | N | N^2 | N^3 | N^4 |   sqrt(n) | sqrt[4](N) |
@@ -89,7 +89,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    | 3 |   9 |  27 |  81 | 1.7320508 |  1.3160740 |
    |---+-----+-----+-----+-----------+------------|
 
------
+
 * Hyperlinks
 ** Link Format
    with description
@@ -142,7 +142,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
        #+end_example
        [[file:10_ox_hugo.org::ShortCode]]
 
-    -----
+
 *** http, https
     https://orgmode.org
     [[https://orgmode.org/]]
@@ -233,7 +233,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    [[file:ox-hugo-export.png][link to an image with description]]
 ** Horizontal Rules
    up aaaaaaaaaaaa
-   -----
+
    down bbbbbbbbbbb
 ** Creating Footnotes
    一个脚注[fn:1]

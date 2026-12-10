@@ -15,7 +15,7 @@
 
   正常来说, Client 收到成功时, GateService 中已经存有了Client 的信息
   但是问题却是, Client 收到成功了, GateService 却没有Client 信息, 导致路由失败
-  -----
+
 * 当时排查方案
   背景:
   1. 传统的监控系统, 只能通过每个Service 的日志来进行定位
@@ -26,7 +26,7 @@
   新增了一个字段, 而RoomService 中没有更新, 导致赋值为空.
   这个空字段, 从RoomService 一直传递给GateService.
   而GateService 的接口定义中, 空字段也是符合的, 没有错误打印
------
+
 * 案例总结
   暴露的问题:
 
