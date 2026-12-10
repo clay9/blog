@@ -26,9 +26,9 @@
      ```            // block 结束
      #+end_example
    - 单标签
-     #+begin_example
-     {{< myshortcode >}}
-     #+end_example
+     #+begin_src md
+       {{< myshortcode01 >}}
+     #+end_src
    - 成对标签, 内容可被Markdown 继续解析
      #+begin_example
        {{% details %}}
@@ -93,7 +93,7 @@
        Org:
        #+begin_src org
          ,#+begin_export hugo
-         {{< myshortcode >}}
+         {{< myshortcode02 >}}
          ,#+end_export
        #+end_src
 
