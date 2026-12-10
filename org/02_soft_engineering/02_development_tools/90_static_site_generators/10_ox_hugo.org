@@ -92,9 +92,9 @@
     1. 单标签
        Org:
        #+begin_example
-         #+begin_export hugo
+         ,#+begin_export hugo
          {{< myshortcode >}}
-         #+end_export
+         ,#+end_export
        #+end_example
 
        Markdown:
