@@ -251,14 +251,31 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
   :END:
 ** 引用块
    1. hint
-      #+begin_quote [!CAUTION]
-      this is hint: CAUTION
+      #+begin_quote
+      [!NOTE]
+      this is hint: note
+      #+end_quote
+
+      #+begin_quote
+      [!TIP]
+      this is hint: tip
       #+end_quote
 
       #+begin_quote
       [!IMPORTANT]
-      this is hint: Important
+      this is hint: important
       #+end_quote
+
+      #+begin_quote
+      [!WARNING]
+      this is hint: warning
+      #+end_quote
+
+      #+begin_quote
+      [!CAUTION]
+      this is hint: caution
+      #+end_quote
+
 ** Hugo Shortcode
 *** qr
     #+begin_qr
