@@ -1,16 +1,17 @@
-#+title: org for hugo demo
+#+title: demo
 
-org mode content到hugo book theme的演示.
+org 经过ox-hugo, hugo, hugo book 后效果演示.
+这里根据[[https://orgmode.org/manual/][org mode官方文档]]的顺序进行演示
 
-根据[[https://orgmode.org/manual/][orgmode官方文档]]的顺序进行演示
-
-#+hugo: more
 * Document Structure
 ** Headlines
-*** Third level
-    some text
-**** Third level 1
-**** Third level 2
+   content
+*** Third level heading 01
+    third level content
+*** Third level heading 02
+
+-----
+
 ** Plain Lists
 *** Unordered list
     start with "-"
@@ -23,6 +24,8 @@ org mode content到hugo book theme的演示.
     + 1111
     + 2222
     + 3333
+
+-----
 *** Ordered list
     start with "."
     1. one
@@ -34,15 +37,23 @@ org mode content到hugo book theme的演示.
     1) 1111
     2) 2222
     3) 3333
+
+-----
+
 *** Description list (Unordered list)
     - Elijah Wood :: He plays Frodo
     - Sean Astin :: He plays Sam, Frodo's friend
+
+-----
+
 ** Drawers
    outside the drawer
    :drawername:
    inside the drawer
    :end:
    after the drawer
+
+-----
 ** Block
    org 中的block 即是 md中的shortcodes.[[#shortcode][参考shortcode]]
 
@@ -56,6 +67,9 @@ org mode content到hugo book theme的演示.
    | d    |       |       |
    |------+-------+-------|
    | abdc |       |       |
+
+-----
+
 ** Column Width and Alignment
    |---+---------------------+--------|
    |   | <3>                 |        |
@@ -63,6 +77,9 @@ org mode content到hugo book theme的演示.
    | 2 | two                 | boring |
    | 3 | this is a long text | column |
    |---+---------------------+--------|
+
+-----
+
 ** Column Groups
    | N | N^2 | N^3 | N^4 |   sqrt(n) | sqrt[4](N) |
    |---+-----+-----+-----+-----------+------------|
@@ -71,6 +88,8 @@ org mode content到hugo book theme的演示.
    | 2 |   4 |   8 |  16 | 1.4142136 |  1.1892071 |
    | 3 |   9 |  27 |  81 | 1.7320508 |  1.3160740 |
    |---+-----+-----+-----+-----------+------------|
+
+-----
 * Hyperlinks
 ** Link Format
    with description
@@ -107,18 +126,25 @@ org mode content到hugo book theme的演示.
     | cc | c |
 ** External Links
 *** file
-    搜索文件. file: org_for_hugo_demo_link_file.txt
-    [[file:org_for_hugo_demo_link_file.txt]]
+    1. 搜索文件
+       #+begin_src org
+         file:01_ox_hugo.org
+       #+end_src
+       [[file:01_ox_hugo.org]]
+    2. 搜索文件中的Headline
+       #+begin_src org
+         [[file:01_ox_hugo.org::*ox-hugo]]
+       #+end_src
+       [[file:01_ox_hugo.org::*ox-hugo]]
+    3. 搜索文件中的Headline
+       #+begin_src org
+         [[file:01_ox_hugo.org::ox-hugo]]
+       #+end_src
+       [[file:01_ox_hugo.org::ox-hugo]]
 
-    搜索文件的第20行. file: org_for_hugo.org::20 TODO: not work
-
-    搜傅文件中的 ox-hugo Headline. file: org_for_hugo.org::*ox-hugo
-    [[file:11_org_for_hugo.org::*ox-hugo]]
-
-    搜傅文件中的ox-hugo. file: org_for_hugo.org::ox-hugo
-    [[file:11_org_for_hugo.org::ox-hugo]]
+    -----
 *** http, https
-    link to https://orgmode.org
+    https://orgmode.org
     [[https://orgmode.org/]]
 *** id (link to org file by ID property)
     search org file for Headline has ID property "ox-hugo"
@@ -165,12 +191,12 @@ org mode content到hugo book theme的演示.
 ** Paragraphs
    #+begin_center
    this is center \\
-   balabala
+   content
    #+end_center
 
    #+begin_example
    * this is examples
-   ** this balabala
+   ** content
    #+end_example
 
    #+begin_quote
