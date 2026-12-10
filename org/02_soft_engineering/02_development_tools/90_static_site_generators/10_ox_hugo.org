@@ -91,11 +91,11 @@
 
     1. 单标签
        Org:
-       #+begin_example
+       #+begin_src org
          ,#+begin_export hugo
          {{< myshortcode >}}
          ,#+end_export
-       #+end_example
+       #+end_src
 
        Markdown:
        #+begin_example
@@ -104,13 +104,13 @@
 
     2. 成对标签, 内容可被Markdown 继续解析
        Org:
-       #+begin_example
+       #+begin_src org
          ,#+hugo_paired_shortcodes: %myshortcode
 
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
-       #+end_example
+       #+end_src
 
        MarkDown:
        #+begin_example
@@ -120,13 +120,13 @@
        #+end_example
     3. 成对标签, 内部不可被Markdown 继续解析
        Org:
-       #+begin_example
+       #+begin_src org
          ,#+hugo_paired_shortcodes: myshortcode
 
          ,#+begin_myshortcode
          content
          ,#+end_myshortcode
-       #+end_example
+       #+end_src
 
        MarkDown:
        #+begin_example
