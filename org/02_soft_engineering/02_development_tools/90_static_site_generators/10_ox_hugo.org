@@ -134,7 +134,7 @@
        content
        {{< /myshortcode >}}
        #+end_example
-* Hugo 支持的ShortCode
+* ShortCode
   :PROPERTIES:
   :ID: ox-hugo
   :END:

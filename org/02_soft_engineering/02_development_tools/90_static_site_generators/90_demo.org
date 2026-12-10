@@ -133,14 +133,14 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
        [[file:10_ox_hugo.org]]
     2. 搜索文件中的Headline
        #+begin_example
-       [[file:10_ox_hugo.org::*ox-hugo]]
+       [[file:10_ox_hugo.org::*ShortCode]]
        #+end_example
-       [[file:10_ox_hugo.org::*ox-hugo]]
+       [[file:10_ox_hugo.org::*ShortCode]]
     3. 搜索文件中的Headline
        #+begin_example
-       [[file:10_ox_hugo.org::ox-hugo]]
+       [[file:10_ox_hugo.org::ShortCode]]
        #+end_example
-       [[file:10_ox_hugo.org::ox-hugo]]
+       [[file:10_ox_hugo.org::ShortCode]]
 
     -----
 *** http, https
@@ -148,6 +148,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     [[https://orgmode.org/]]
 *** id (link to org file by ID property)
     search org file for Headline has ID property "ox-hugo"
+    [[id:ox-hugo]]
 * \TODO Items
 ** TODO Headline has TODO
 ** TODO TODO dependencies
