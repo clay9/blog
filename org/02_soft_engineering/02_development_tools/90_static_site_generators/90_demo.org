@@ -47,7 +47,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
 -----
 
 ** Drawers
-   outside the drawer
+   before the drawer
    :drawername:
    inside the drawer
    :end:
