@@ -170,15 +170,15 @@
 
    https://hugo-book-demo.netlify.app/docs/shortcodes/buttons/
 
-   | shortcode | 功能说明 | 使用情况     |
-   |-----------+----------+--------------|
-   | +button+    | 按钮     | org-mode自带 |
-   | columns   | 列布局   |              |
-   | details   | 折叠块   |              |
-   | hints     | 提示框   |              |
-   | +images+    | 图片     | org-mode自带 |
-   | mermaid   | 流程图   | org-mode自带 |
-   | steps     | 步骤框   |              |
-   | tabs      | 选项卡   |              |
-   | +katex+     | 数学公式 | org mode自带 |
-   |-----------+----------+--------------|
+   | shortcode | 功能说明 | 使用情况              |
+   |-----------+----------+-----------------------|
+   | +button+    | 按钮     | org-mode自带          |
+   | columns   | 列布局   |                       |
+   | details   | 折叠块   |                       |
+   | +hints+     | 提示框   | 使用markdown 的引用块 |
+   | +images+    | 图片     | org-mode自带          |
+   | mermaid   | 流程图   | org-mode自带          |
+   | steps     | 步骤框   |                       |
+   | tabs      | 选项卡   |                       |
+   | +katex+     | 数学公式 | org mode自带          |
+   |-----------+----------+-----------------------|

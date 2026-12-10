@@ -245,12 +245,16 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    匿名脚注[fn:: this is the inline definition of this footnote]
 
    inline footnote[fn:2: a definition]
-* Shortcodes in Hugo and Hugo book
+* 引用块、代码块 与 Shortcode
   :PROPERTIES:
   :CUSTOM_ID: shortcode
   :END:
-
-** Hugo
+** 引用块
+   1. hint
+      #+begin_quote [!IMPORTANT]
+      this is hint: Important
+      #+end_quote
+** Hugo Shortcode
 *** qr
     #+begin_qr
     https://github.coma
@@ -264,7 +268,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
    {{< youtube 0RKpf3rK57I >}}
     #+end_export
 
-** Hugo book
+** Hugo book Shortcode
 *** columns
     #+begin_columns
     -  a title
@@ -284,11 +288,6 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
     #+begin_details
     this is details s dsfadsfs
     #+end_details
-*** hint
-    #+attr_shortcode: danger
-    #+begin_hint
-    this is hint
-    #+end_hint
 *** steps
     #+begin_steps
     this is step
