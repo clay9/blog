@@ -19,7 +19,12 @@
 * ox-hugo ShortCode 导出逻辑
 ** Markdown 中的代码块与ShortCode 格式
    Hugo 和Hugo theme 中的ShortCode 就是Markdown 中的ShortCode. 主要有下面四类:
-   - fenced code block
+   - 引用块
+     #+begin_src md
+       > [!WARNING]      // > markdown 语法
+       > 这里是警告内容
+     #+end_src
+   - 代码块: fenced code block
      #+begin_src md
      ```            // markdown 语法, 开始block
      content        // block 内容
@@ -43,7 +48,6 @@
        {{< /columns >}}
      #+end_src
 
-
 ** Org 中的ShortCode 格式
    ShortCode 在Org 中被叫做Block, 主要有:
    - 文字类型的, 比如 =center=, =example=, =quote= 等
@@ -51,39 +55,36 @@
    - Html 类型的. 很少使用, 不介绍
    - 自定义类型
 
-
 ** ox-hugo ShortCdoe 导出逻辑
 *** Org 文字类型Block -> Markdown
     Org Block:
     #+begin_src org
-      ,#+begin_example
-      content
-      ,#+end_example
+      ,#+begin_quote
+      content1
+      contet2
+      ,#+end_quote
     #+end_src
 
     Markdown:
-    #+begin_example
-      ```
-      content
-      ```
-    #+end_example
-
+    #+begin_src md
+      > content1
+      > content2
+    #+end_src
 
 *** Org 代码类型Block -> Markdown
     Org Block:
-    #+begin_example
+    #+begin_src org
       #+begin_src sh
       content
       #+end_src
-    #+end_example
+    #+end_src
 
     Markdown:
-    #+begin_example
+    #+begin_src md
       ```sh
       content
       ```
-    #+end_example
-
+    #+end_src
 
 *** Org 自定义类型 -> Markdown
     这里的Org 自定义类型是为了匹配Markdown 中的单标签, 成对标签.
@@ -156,8 +157,6 @@
    | +X+         | X链接            | 没使用场景      |
    | youtube   | YouTube链接      |                 |
    |-----------+------------------+-----------------|
-
-
 
 ** hugo book支持的代码块
    : 如果代码块同时被 hugo解析器 与 hugo book支持, 应该是hugo book的会覆盖hugo解析器效果
