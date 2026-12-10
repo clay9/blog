@@ -127,25 +127,19 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
 ** External Links
 *** file
     1. 搜索文件
-       #+begin_src org
-         ,#+begin_example
-         [[file:10_ox_hugo.org]]
-         ,#+end_example
-       #+end_src
+       #+begin_example
+       [[file:10_ox_hugo.org]]
+       #+end_example
        [[file:10_ox_hugo.org]]
     2. 搜索文件中的Headline
-       #+begin_src org
-         ,#+begin_example
-         [[file:10_ox_hugo.org::*ox-hugo]]
-         ,#+end_example
-       #+end_src
+       #+begin_example
+       [[file:10_ox_hugo.org::*ox-hugo]]
+       #+end_example
        [[file:10_ox_hugo.org::*ox-hugo]]
     3. 搜索文件中的Headline
-       #+begin_src org
-         ,#+begin_example
-         [[file:10_ox_hugo.org::ox-hugo]]
-         ,#+end_example
-       #+end_src
+       #+begin_example
+       [[file:10_ox_hugo.org::ox-hugo]]
+       #+end_example
        [[file:10_ox_hugo.org::ox-hugo]]
 
     -----
