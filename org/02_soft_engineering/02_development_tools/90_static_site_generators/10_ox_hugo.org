@@ -27,7 +27,7 @@
      #+end_example
    - 单标签
      #+begin_src md
-       {{< myshortcode01 >}}
+       {{< myshortcode >}}
      #+end_src
    - 成对标签, 内容可被Markdown 继续解析
      #+begin_example
@@ -93,14 +93,14 @@
        Org:
        #+begin_src org
          ,#+begin_export hugo
-         {{< myshortcode02 >}}
+         {{< myshortcode >}}
          ,#+end_export
        #+end_src
 
        Markdown:
-       #+begin_example
+       #+begin_src md
        {{< myshortcode >}}
-       #+end_example
+       #+end_src
 
     2. 成对标签, 内容可被Markdown 继续解析
        Org:
@@ -113,11 +113,11 @@
        #+end_src
 
        MarkDown:
-       #+begin_example
+       #+begin_src md
        {{% myshortcode %}}
        content
        {{% /myshortcode %}}
-       #+end_example
+       #+end_src
     3. 成对标签, 内部不可被Markdown 继续解析
        Org:
        #+begin_src org
@@ -129,11 +129,11 @@
        #+end_src
 
        MarkDown:
-       #+begin_example
+       #+begin_src md
        {{< myshortcode >}}
        content
        {{< /myshortcode >}}
-       #+end_example
+       #+end_src
 * ShortCode
   :PROPERTIES:
   :ID: ox-hugo
