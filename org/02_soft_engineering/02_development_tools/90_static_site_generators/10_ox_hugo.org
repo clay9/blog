@@ -135,6 +135,9 @@
        {{< /myshortcode >}}
        #+end_example
 * Hugo 支持的ShortCode
+  :PROPERTIES:
+  :ID: ox-hugo
+  :END:
 ** hugo 支持的shortcode
    https://gohugo.io/content-management/shortcodes/#shortcodes-without-markdown
 
