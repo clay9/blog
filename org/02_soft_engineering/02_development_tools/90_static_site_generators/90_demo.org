@@ -128,19 +128,25 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
 *** file
     1. 搜索文件
        #+begin_src org
-         file:01_ox_hugo.org
+         ,#+begin_example
+         [[file:10_ox_hugo.org]]
+         ,#+end_example
        #+end_src
-       [[file:01_ox_hugo.org]]
+       [[file:10_ox_hugo.org]]
     2. 搜索文件中的Headline
        #+begin_src org
-         [[file:01_ox_hugo.org::*ox-hugo]]
+         ,#+begin_example
+         [[file:10_ox_hugo.org::*ox-hugo]]
+         ,#+end_example
        #+end_src
-       [[file:01_ox_hugo.org::*ox-hugo]]
+       [[file:10_ox_hugo.org::*ox-hugo]]
     3. 搜索文件中的Headline
        #+begin_src org
-         [[file:01_ox_hugo.org::ox-hugo]]
+         ,#+begin_example
+         [[file:10_ox_hugo.org::ox-hugo]]
+         ,#+end_example
        #+end_src
-       [[file:01_ox_hugo.org::ox-hugo]]
+       [[file:10_ox_hugo.org::ox-hugo]]
 
     -----
 *** http, https
