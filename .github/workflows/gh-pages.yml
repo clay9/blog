@@ -22,6 +22,7 @@ jobs:
         with:
           version: 30.1
 
+      - name: Org files -> Markdown files
       - run: |
           mv emacs.d ~/.emacs.d
           emacs -Q --script ~/.emacs.d/script/init-for-script.el
