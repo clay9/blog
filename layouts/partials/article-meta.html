@@ -1,0 +1,27 @@
+{{- $page := . -}}
+{{- $dateFormat := $page.Site.Params.BookDateFormat | default "2006-01-02" -}}
+{{- $author := $page.Params.author -}}
+{{- $date := $page.Date -}}
+{{- $lastmod := $page.Lastmod -}}
+{{- if or $author (ne $date (time "0001-01-01")) (ne $lastmod (time "0001-01-01")) -}}
+<div class="article-meta">
+  {{- with $author }}
+  <span class="article-meta-item">
+    <span class="article-meta-label">作者</span>
+    <span>{{ . }}</span>
+  </span>
+  {{- end }}
+  {{- if ne $date (time "0001-01-01") }}
+  <span class="article-meta-item">
+    <span class="article-meta-label">发布于</span>
+    <time datetime="{{ $date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $date.Format $dateFormat }}</time>
+  </span>
+  {{- end }}
+  {{- if ne $lastmod (time "0001-01-01") }}
+  <span class="article-meta-item">
+    <span class="article-meta-label">更新于</span>
+    <time datetime="{{ $lastmod.Format "2006-01-02T15:04:05Z07:00" }}">{{ $lastmod.Format $dateFormat }}</time>
+  </span>
+  {{- end }}
+</div>
+{{- end -}}
