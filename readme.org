@@ -12,5 +12,8 @@
   1. 下载clay9/emacs.d
   2. 执行clay9/emacs.d/script/init-for-script.el
      把org 文件转为hugo markdown 文件
-  3. 执行Hugo 的编译
-  4. 执行Hugo 的发布
+  3. 保存hugo markdown 文件到branch: 'markdown'
+     保存的原因在于要使用Hugo 的.GitInfo 追踪文件变更历史
+  4. 执行Hugo 的编译
+  5. 执行Hugo 的发布
+     发布到branch: gh-pages
