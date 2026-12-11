@@ -1,0 +1,435 @@
+#+title: 站点问题清单
+#+subtitle: blog / clay9.github.io/blog 审查记录
+#+date: 2026-12-11
+#+options: toc:2 num:nil
+
+本文件整理 2026-12-11 对仓库与线上站点的检查结果, 按优先级和类别归类, 便于逐项修复.
+
+优先级:
+
+- *P0*: 直接影响阅读或对外形象, 建议立即修复
+- *P1*: 结构、模板、SEO 层面的明显缺陷
+- *P2*: 内容质量与长期维护问题
+
+* 现状基线
+
+| 项目       | 数值/现状                                      |
+|------------+------------------------------------------------|
+| Org 文件   | 98 个                                          |
+| 非栏目文章 | 58 篇                                          |
+| Org 总行数 | 约 7,086 行                                    |
+| 搜索索引页 | 67 页                                          |
+| Sitemap    | 101 个 URL                                     |
+| 导航链接   | 约 96 个, 最深约 6 层                          |
+| 不可点击项 | 约 29 个分组标签                               |
+| 正文篇幅   | 中位数约 1,160 字符; 14/65 页不足 500 字符     |
+| 仓库       | 约 21 MB, 107 次提交, 0 个 tag                 |
+| 线上检查   | Lighthouse 100/100/100; favicon 与 robots 均 404 |
+
+* P0 立即修复
+
+** TODO 空页面与内部页面被公开发布
+   :PROPERTIES:
+   :CATEGORY: 内容发布
+   :END:
+
+   不该进入正式导航的内部页面:
+
+   - =org/03_reflections/11_think.org= (标题: TODO 思想)
+   - =org/02_soft_engineering/01_compilation_build_debug/03_build_systems/02_make.org= (标题: [弃用] Make)
+   - =org/02_soft_engineering/01_compilation_build_debug/03_build_systems/03_autotools/_index.org= (标题: [弃用] Autotools)
+
+   修复: 补齐内容前设置 =bookHidden: true=, 或暂时移出 =org/= 目录.
+
+* P1 结构、模板与可访问性
+
+** TODO 导航存在约 29 个不可点击分组, 且可点击性不一致
+   :PROPERTIES:
+   :CATEGORY: 导航
+   :END:
+
+   现象: 同级栏目有的可以点击进入落地页, 有的点击无反应. 原因是有正文的 =_index.org= 才渲染成链接,
+   只有标题的 =_index.org= 变成折叠按钮.
+
+   影响: 用户无法预期点击行为; 侧栏约 96 个链接、最深约 6 层, 移动端尤其难用.
+
+   修复:
+
+   - 为每个栏目补落地页, 或明确标记为纯分组
+   - 导航控制在 2~3 层
+   - 深层内容通过栏目页、标签页和搜索发现
+   - 增加面包屑
+
+** TODO 文章缺少元信息
+   :PROPERTIES:
+   :CATEGORY: 文章模板
+   :END:
+
+   缺失:
+
+   - 作者
+   - 发布时间
+   - 更新时间
+   - 阅读时长
+   - 标签
+   - 编辑此页链接
+   - 相关文章
+
+   修复: 在 ox-hugo front matter 中补 =date=、=lastmod=、=description=、=tags=、=author=;
+   主题配置补 =BookRepo=、=BookEditPath=.
+
+** TODO 语言标记错误, 中英文界面混杂
+   :PROPERTIES:
+   :CATEGORY: 国际化 / 可访问性
+   :END:
+
+   现象:
+
+   - =<html lang="en">=, 但正文是中文
+   - =og:locale= 为 =en=
+   - RSS =<language>en</language>=
+   - 搜索索引文件名为 =en.search-data.*.json=
+   - 界面文案为英文: =Search=、=Menu=、=Table of Contents=、=Link=
+
+   修复: =config.toml= 增加:
+
+   #+begin_src toml
+   defaultContentLanguage = "zh"
+   languageCode = "zh-cn"
+   #+end_src
+
+   并补中文 i18n 文案.
+
+** TODO Favicon、robots.txt、OG 图缺失
+   :PROPERTIES:
+   :CATEGORY: 品牌 / SEO
+   :END:
+
+   检查结果:
+
+   - =https://clay9.github.io/blog/favicon.ico= → 404
+   - =https://clay9.github.io/blog/robots.txt= → 404
+   - 没有 OG 分享图
+
+   影响: 浏览器标签、搜索结果、社交分享都缺少品牌信息.
+
+** TODO 搜索索引不完整, 空分类页进入 Sitemap
+   :PROPERTIES:
+   :CATEGORY: 搜索 / SEO
+   :END:
+
+   实测 Sitemap 有 101 个 URL, 搜索索引只有 67 页; 未索引的多数是只有标题的栏目页,
+   另有 =Metrics=、=Traces= 两个空文章.
+
+   Sitemap 中还包含无内容的 =/tags/=、=/categories/= 页面.
+
+   修复:
+
+   - 空页面不发布
+   - 统一构建后检查搜索索引覆盖率
+   - 不使用标签就先关闭对应 taxonomy
+
+** TODO columns shortcode 内的行内语法未被解析
+   :PROPERTIES:
+   :CATEGORY: 渲染
+   :EVIDENCE: org/01_fundations/01_computer_fundamentals/03_memory_management/_index.org:10
+   :END:
+
+   线上页面中直接显示:
+
+   - 反引号: =`段寄存器`=
+   - 下划线: =_TODO 也许补充一下_=
+
+   说明 =#+begin_columns= 内的行内 Markdown/Org 语法没有继续解析.
+
+   修复: 改用 tabs 或普通小节; 或在 ox-hugo 导出后处理嵌套 shortcode 的解析.
+
+** TODO 图片缺少 alt
+   :PROPERTIES:
+   :CATEGORY: 可访问性
+   :END:
+
+   抽查 =03_memory_management/_index.org= 的图片:
+
+   #+begin_example
+   alt=""
+   src="segment_reigster.png"
+   #+end_example
+
+   修复: 为图片补 =#+caption= 或链接描述.
+
+** TODO 导航中的重名与内部用语
+   :PROPERTIES:
+   :CATEGORY: 导航文案
+   :END:
+
+   重名:
+
+   - "数据库" 同时是栏目和文章: =10_database/_index.org= 与 =10_database/01_sql.org=
+   - "案例" 同时出现在 =20_observability/20_case.org= 与 =03_reflections/30_cases/_index.org=
+   - "基础概念" 同时出现在网络与 C++ 两篇
+
+   内部用语暴露在导航:
+
+   - "待整理"
+   - "[弃用]"
+   - "demo"
+   - "TODO 思想"
+
+   修复: 展示名与目录名分离, 统一使用面向读者的标题.
+
+** TODO RSS 发布时间全部是构建时间
+   :PROPERTIES:
+   :CATEGORY: SEO / 订阅
+   :END:
+
+   线上 =index.xml= 中所有条目的 pubDate 都是 =2026-12-10 11:45=, 即 CI 构建时间,
+   不是文章写作或更新时间.
+
+   影响: RSS 无法反映真实更新顺序, 订阅者无法判断哪些是新内容.
+
+   修复: 为每篇 Org 补 =#+date:=, 并设置 ox-hugo 的日期导出.
+
+* P2 内容错误与质量问题
+
+** TODO 文字/术语错误一览
+
+   | 文件:行                                                         | 原文                    | 建议           |
+   |-----------------------------------------------------------------+-------------------------+----------------|
+   | org/01_fundations/02_theory_of_computation/02_lambda/_index.org:1 | Lambda 验算           | Lambda 演算    |
+   | org/01_fundations/03_programming_languages/01_cpp/02_basic_concepts.org:4 | loactor value       | locator value  |
+   | org/01_fundations/03_programming_languages/02_emacs_lisp.org:14 | arround                 | around         |
+   | org/01_fundations/03_programming_languages/03_shell.org:6       | 代表推出 sh             | 代表退出 sh    |
+   | org/01_fundations/01_computer_fundamentals/10_data_representation/01_character_encoding.org:10 | ios-8859-1 | ISO-8859-1 |
+   | org/01_fundations/01_computer_fundamentals/10_data_representation/02_endianness.org:6 | Big—Endian | Big-Endian |
+   | org/01_fundations/01_computer_fundamentals/20_networking_fundamentals/92_todo.org:13 | 线程会一直开在那里 | 线程会一直卡在那里 |
+
+   其他表述问题:
+
+   - "IOS-8859-1 为 http 上所使用的编码" 过于绝对, HTTP 的字符集由 Content-Type 协商.
+   - "select、poll 是过时的方案, 现在的主流方案是 epoll" 忽略了 kqueue、IOCP、io_uring.
+   - "lvalue = loactor value, rvalue = read value" 是旧式解释, 建议补充 C++11 后的值类别.
+
+** TODO 未完成标记被公开发布
+
+   仓库内可检索到的标记包括 =TODO=、=TODONOW=、=TODO fix=、=??待确定??= 等.
+
+   典型位置:
+
+   - =org/01_fundations/02_theory_of_computation/01_turing/_index.org:20= (TODO fix 错误)
+   - =org/01_fundations/01_computer_fundamentals/01_operating_systems.org:221= (待整理 TODONOW)
+   - =org/02_soft_engineering/01_compilation_build_debug/10_debugging_tools/02_gdb.org:14,27,60,79,95=
+   - =org/02_soft_engineering/02_development_tools/40_container/02_k8s.org:308,528=
+   - =org/02_soft_engineering/02_development_tools/01_operating_system/02_linux.org:162,163=
+   - =org/02_soft_engineering/02_development_tools/02_editors_and_ides/01_emacs/10_lisp/06_gdb.org:85=
+   - =org/02_soft_engineering/02_development_tools/02_editors_and_ides/01_emacs/04_ide.org:21,26=
+   - =org/01_fundations/04_software_engineering/01_programming_paradigm.org:47=
+   - =org/01_fundations/02_theory_of_computation/02_lambda/_index.org:71,94,115=
+
+   修复: 在发布前加一步检查; 或为文章增加 =draft= / =status= 属性.
+
+** TODO 内容过薄
+   :PROPERTIES:
+   :CATEGORY: 内容质量
+   :END:
+
+   按搜索索引正文长度统计, 以下页面明显偏薄:
+
+   | 页面           | 正文字符数 |
+   |----------------+------------|
+   | 个人思考       | 56         |
+   | org            | 82         |
+   | 测试           | 129        |
+   | 画图           | 171        |
+   | 设计模式       | 199        |
+   | 大小字节序     | 187        |
+   | 字节序         | 245        |
+
+   建议: 低于 500 字符的页面不进入导航, 或标注为 "草稿".
+
+** TODO 重复主题分散
+   :PROPERTIES:
+   :CATEGORY: 内容结构
+   :END:
+
+   除字节序外, 还有:
+
+   - "数据库": 栏目页与文章页同名
+   - "案例": 可观测性案例与反思案例分散在两处
+   - "基础概念": C++ 与网络各有一篇
+
+   修复: 建立单一主页面, 其他位置只放链接.
+
+** TODO 过时或需复核的内容
+   :PROPERTIES:
+   :CATEGORY: 内容准确性
+   :END:
+
+   - Make、Autotools 标注 "[弃用]" 但仍作为普通文章展示, 没有归档说明.
+   - =org/01_fundations/03_programming_languages/01_cpp/01_history.org= 中有 "??哪一年??"、"??需要重点看一下??" 等自问.
+   - 部分结论带时间戳 (如 2026/11), 但没有统一的复核机制.
+
+   建议: 增加 "最后复核时间" 字段; 过时文章移到 archive 栏目.
+
+* P2 构建与工程
+
+** TODO 本地无法复现构建
+   :PROPERTIES:
+   :CATEGORY: 构建
+   :END:
+
+   现状:
+
+   - =.gitignore= 忽略 =content=
+   - CI 从 =clay9/emacs.d= 拉取配置生成 =content=
+   - 本地没有 =content/=, 不配置 Emacs 就无法预览
+
+   影响: 修改后无法本地验证; 构建结果依赖另一个仓库的当前状态.
+
+   修复:
+
+   - 提供 =script/build.sh= 或 =Makefile=
+   - 固定 =emacs.d= 的 commit
+   - 或提交生成后的 =content/=
+
+** TODO README 与工作流不一致
+   :PROPERTIES:
+   :CATEGORY: 文档
+   :END:
+
+   =readme.org:13= 写的是:
+
+   #+begin_example
+   下载 clay9/emacs.git
+   #+end_example
+
+   工作流实际使用:
+
+   #+begin_example
+   repository: clay9/emacs.d
+   #+end_example
+
+   同时 README 没有本地构建、预览、调试步骤.
+
+** TODO GitHub Actions 依赖未固定
+   :PROPERTIES:
+   :CATEGORY: CI
+   :EVIDENCE: .github/workflows/gh-pages.yml
+   :END:
+
+   当前使用:
+
+   - =purcell/setup-emacs@master=
+   - =hugo-version: latest=
+   - =actions/checkout@v5=
+   - =peaceiris/actions-hugo@v3=
+   - =peaceiris/actions-gh-pages@v4=
+
+   风险: 上游更新可能导致构建失败或产物变化.
+
+   修复: 固定到 commit SHA 或明确版本; 固定 Hugo 版本; 缓存主题.
+
+** TODO 空的 static/CNAME
+   :PROPERTIES:
+   :CATEGORY: 部署
+   :END:
+
+   文件大小仅 1 字节 (换行), 等于空 CNAME, 却会随构建发布到 GitHub Pages.
+
+   修复: 删除该文件, 或填入真实自定义域名, 并同步修改 =baseURL=.
+
+** TODO CI 缺少权限限制与并发控制
+   :PROPERTIES:
+   :CATEGORY: CI / 安全
+   :END:
+
+   缺失:
+
+   - =permissions: contents: write=
+   - =concurrency.cancel-in-progress: true=
+   - =hugo --gc=
+
+   影响: token 权限可能过大; 连续 push 会排队部署; 构建缓存未清理.
+
+** TODO 提交历史不可读
+   :PROPERTIES:
+   :CATEGORY: 版本管理
+   :END:
+
+   107 次提交中大量为:
+
+   #+begin_example
+   a
+   A
+   test
+   Auto Push
+   AP
+   #+end_example
+
+   影响: 无法从历史判断改动内容, 回滚和排查困难.
+
+   修复: 至少使用 "type: summary" 格式, 例如 =docs: 合并字节序文章=.
+
+** TODO 缺少 LICENSE、tag、changelog
+   :PROPERTIES:
+   :CATEGORY: 仓库治理
+   :END:
+
+   现状: 无 LICENSE, 无 tag, 无 CHANGELOG.
+
+   影响: 公开内容的复用边界不明确; 没有可回退的发布节点.
+
+** TODO draft/ 内容长期未整合
+   :PROPERTIES:
+   :CATEGORY: 内容维护
+   :END:
+
+   =draft/= 下约 1,802 行, 包括:
+
+   - =compiler.org=
+   - =os.org=
+   - =ide.org=
+   - =handy.org=
+   - =rup.org=
+   - =nmap.org=
+   - 算法与数据结构示例代码
+
+   与 =org/= 下的主题存在重叠, 长期未发布也未清理.
+
+   建议: 逐篇决定 "合并 / 归档 / 删除", 避免两套内容并行维护.
+
+** TODO 缺少自动检查
+   :PROPERTIES:
+   :CATEGORY: 质量保障
+   :END:
+
+   当前没有:
+
+   - 死链检查
+   - 拼写检查
+   - HTML 校验
+   - 构建产物检查
+   - PR 预览
+
+   建议: CI 增加 =lychee= (链接检查) 和一个简单的 HTML 校验步骤.
+
+* 附: 复现命令
+
+  #+begin_src sh
+  # 统计内容规模
+  find org -name '*.org' | wc -l
+  find org -name '*.org' -print0 | xargs -0 cat | wc -l
+
+  # 查找未完成标记
+  grep -rn "TODO\|TODONOW\|FIXME" org --include='*.org'
+
+  # 查找空页面
+  find org -name '*.org' -size -1k
+
+  # 检查线上资源
+  curl -s -o /dev/null -w '%{http_code}\n' https://clay9.github.io/blog/favicon.ico
+  curl -s -o /dev/null -w '%{http_code}\n' https://clay9.github.io/blog/robots.txt
+
+  # 检查 CI 中的未固定依赖
+  grep -n "master\|latest\|@v" .github/workflows/gh-pages.yml
+  #+end_src

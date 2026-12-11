@@ -163,7 +163,7 @@
 
   但现在才发现并不是所有的题目都需要, 很多问题, 其实就是简单的图灵机问题, 使用基本的internal state 就可以了
 
-  ps: turing 和 λ验算的blog 要快点补充完整
+  ps: turing 和 λ演算的blog 要快点补充完整
 * 盛最多水的容器
   int[] 找出索引x,y. 使得 (y - x) * min(int[x], int[y]) 最大
 
