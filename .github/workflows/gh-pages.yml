@@ -14,6 +14,7 @@ jobs:
       - name: Checkout Blog
         uses: actions/checkout@v5
         with:
+          path: master
           fetch-depth: 0
 
       - name: Checkout Blog ('markdown' branch)
@@ -21,7 +22,7 @@ jobs:
         continue-on-error: true
         with:
           ref: markdown
-          path: content
+          path: markdown
           fetch-depth: 0
 
       - name: Checkout clay9/emacs.d
@@ -38,16 +39,25 @@ jobs:
       - name: Org files -> Markdown files
         run: |
           mv emacs.d "$HOME/.emacs.d"
+          cd master
           emacs -Q --script "$HOME/.emacs.d/script/init-for-script.el"
-          rm -rf "$HOME/.emacs.d"
           echo "ls -alR content" && ls -alR content
+          rm -rf "$HOME/.emacs.d"
+          rm -rf org draft
+
+      - name: Sync Hugo project to markdown
+        run: |
+          mkdir -p markdown
+          rsync -a --delete --exclude='.git/' master/ markdown/
+          echo "Markdown repository:"
+          git -C markdown rev-parse --show-toplevel
 
       - name: Commit && Push markdown
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd content
+          cd markdown
           if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
             git init -b markdown
           fi
@@ -58,9 +68,9 @@ jobs:
             git commit -m "${COMMIT_MESSAGE:-Update Markdown}"
             git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/markdown
           fi
-          cd ..
 
       - name: Download hugo-book theme
+        working-directory: markdown
         run: |
           mkdir -p themes
           git clone --branch v0.16.0 https://github.com/alex-shpak/hugo-book.git themes/hugo-book
@@ -72,6 +82,7 @@ jobs:
           extended: true
 
       - name: Hugo Build
+        working-directory: markdown
         run: hugo --minify --buildFuture
 
       - name: Deploy Github Pages
@@ -79,4 +90,4 @@ jobs:
         if: github.ref == 'refs/heads/master'
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
+          publish_dir: ./markdown/public
