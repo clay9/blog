@@ -8,12 +8,6 @@
 
 本文件整理 2026-12-11 对仓库与线上站点的检查结果, 按优先级和类别归类, 便于逐项修复.
 
-优先级:
-
-- *P0*: 直接影响阅读或对外形象, 建议立即修复
-- *P1*: 结构、模板、SEO 层面的明显缺陷
-- *P2*: 内容质量与长期维护问题
-
 * P1 结构、模板与可访问性
 
 ** TODO 导航存在约 29 个不可点击分组, 且可点击性不一致
@@ -85,19 +79,6 @@
 
    修复: 在 ox-hugo front matter 中补 =date=、=lastmod=、=description=、=tags=、=author=;
    主题配置补 =BookRepo=、=BookEditPath=.
-
-** TODO Favicon、robots.txt、OG 图缺失
-   :PROPERTIES:
-   :CATEGORY: 品牌 / SEO
-   :END:
-
-   检查结果:
-
-   - =https://clay9.github.io/blog/favicon.ico= → 404
-   - =https://clay9.github.io/blog/robots.txt= → 404
-   - 没有 OG 分享图
-
-   影响: 浏览器标签、搜索结果、社交分享都缺少品牌信息.
 
 * 方案: 栏目导读页 + 面包屑
 
@@ -232,3 +213,7 @@
    - 每个文章页都有面包屑, 且每一级都能点击返回
    - 导航深度不超过 3 层
    - 纯分组在视觉上与可点击栏目有明确区别
+* TODO next
+  1. 导航栏, 写什么
+  2. 正文中增加标题, 作者, 发布日期, 更新日期
+     日期看一下是否可以由git version 自动生成
