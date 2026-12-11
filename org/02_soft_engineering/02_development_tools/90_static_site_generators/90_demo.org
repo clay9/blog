@@ -131,6 +131,7 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
        [[file:10_ox_hugo.org]]
        #+end_example
        [[file:10_ox_hugo.org]]
+       [[file:10_ox_hugo.org][带有注释的文件连接]]
     2. 搜索文件中的Headline
        #+begin_example
        [[file:10_ox_hugo.org::*ShortCode]]
@@ -141,7 +142,6 @@ org 经过ox-hugo, hugo, hugo book 后效果演示.
        [[file:10_ox_hugo.org::ShortCode]]
        #+end_example
        [[file:10_ox_hugo.org::ShortCode]]
-
 
 *** http, https
     https://orgmode.org
