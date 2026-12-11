@@ -14,36 +14,6 @@
 - *P1*: 结构、模板、SEO 层面的明显缺陷
 - *P2*: 内容质量与长期维护问题
 
-* 现状基线
-
-| 项目       | 数值/现状                                      |
-|------------+------------------------------------------------|
-| Org 文件   | 98 个                                          |
-| 非栏目文章 | 58 篇                                          |
-| Org 总行数 | 约 7,086 行                                    |
-| 搜索索引页 | 67 页                                          |
-| Sitemap    | 101 个 URL                                     |
-| 导航链接   | 约 96 个, 最深约 6 层                          |
-| 不可点击项 | 约 29 个分组标签                               |
-| 正文篇幅   | 中位数约 1,160 字符; 14/65 页不足 500 字符     |
-| 仓库       | 约 21 MB, 107 次提交, 0 个 tag                 |
-| 线上检查   | Lighthouse 100/100/100; favicon 与 robots 均 404 |
-
-* P0 立即修复
-
-** TODO 空页面与内部页面被公开发布
-   :PROPERTIES:
-   :CATEGORY: 内容发布
-   :END:
-
-   不该进入正式导航的内部页面:
-
-   - =org/03_reflections/11_think.org= (标题: TODO 思想)
-   - =org/02_soft_engineering/01_compilation_build_debug/03_build_systems/02_make.org= (标题: [弃用] Make)
-   - =org/02_soft_engineering/01_compilation_build_debug/03_build_systems/03_autotools/_index.org= (标题: [弃用] Autotools)
-
-   修复: 补齐内容前设置 =bookHidden: true=, 或暂时移出 =org/= 目录.
-
 * P1 结构、模板与可访问性
 
 ** TODO 导航存在约 29 个不可点击分组, 且可点击性不一致
