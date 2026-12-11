@@ -1,6 +1,6 @@
 +++
 title = "Linux"
-date = 2026-12-11T09:58:00+00:00
+date = 2026-12-11T10:01:00+00:00
 draft = false
 weight = 2
 bookCollapseSection = false
@@ -10,7 +10,7 @@ bookCollapseSection = false
 
 | 信息 | 命令                             |
 |----|--------------------------------|
-| cpu | [cat /proc/cpuinfo](#org3df792d) |
+| cpu | [cat /proc/cpuinfo](#org4f1a519) |
 
 ---
 
@@ -21,10 +21,10 @@ bookCollapseSection = false
 |----------|--------------------------|
 | linux发行版信息 | cat /etc/issue             |
 | kernel信息 | cat /proc/version, uname-a |
-| process    | [top](#org64051eb)         |
-| memory     | [free](#org3a8dc5b)        |
-| fd         | [查看与设置](#orgc88083b)  |
-| socket     | [ss](#org42ddf6c), netstat |
+| process    | [top](#orgbbc3626)         |
+| memory     | [free](#orga8f9a8f)        |
+| fd         | [查看与设置](#orge643364)  |
+| socket     | [ss](#org0987e19), netstat |
 
 ---
 
@@ -39,7 +39,7 @@ bookCollapseSection = false
 | &amp;                | 程序后台运行, 后缀, 不占用标准输出 |
 | watch                | 周期性执行某个命令           |
 | crontab              | 定时任务                     |
-| sort                 | [排序](#org56171f6)          |
+| sort                 | [排序](#org93e7b29)          |
 | wc                   | 统计行数                     |
 | readelf, nm, objdump | 查看库的封装信息             |
 
