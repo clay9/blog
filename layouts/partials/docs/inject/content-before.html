@@ -1,3 +1,6 @@
 {{- if not .Params.bookHideMeta -}}
-{{ partial "article-meta.html" . }}
+<header class="article-header">
+  <h1 class="article-title">{{ .Title }}</h1>
+  {{ partial "article-meta.html" . }}
+</header>
 {{- end -}}
