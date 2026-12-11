@@ -136,6 +136,5 @@
 
 * TODO next
   1. 导航栏, 写什么
-  2. 正文中增加标题, 作者, 发布日期, 更新日期
-     日期看一下是否可以由git version 自动生成
+  2. 增加 更新日期
   3. BookPageLinks = true 不生效
