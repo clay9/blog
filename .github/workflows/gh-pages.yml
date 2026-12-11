@@ -12,7 +12,8 @@ jobs:
       group: ${{ github.workflow }}-${{ github.ref }}
     steps:
       - uses: actions/checkout@v5
-
+        with:
+          fetch-depth: 0
       - uses: actions/checkout@v5
         with:
           repository: clay9/emacs.d

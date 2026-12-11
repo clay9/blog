@@ -1,15 +1,23 @@
 baseURL = "https://clay9.github.io/blog"
 title = "飘"
 theme = "hugo-book"
+
 defaultContentLanguage = "zh"
 languageCode = "zh-cn"
+enableGitInfo = true
 
 [markup.goldmark.renderer]
-unsafe = true
+  unsafe = true
 
 [markup.highlight]
-codeFences = true
-style = 'manni'
+  codeFences = true
+  style = 'manni'
 
 [params]
-   BookBreadcrumbs = true
+  BookBreadcrumbs = true
+  BookPageLinks = true
+
+  BookRepo = 'https://github.com/clay9/blog'
+  BookLastChangeLink = '{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}'
+
+  BookDateFormat = "2006-01-02"
