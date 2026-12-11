@@ -1,0 +1,19 @@
+* 目录说明
+  #+begin_example
+    |-- assets       // Hugo 资源目录, 包含图片等
+    |-- org          // blog 源码目录
+    |-- static       // Hugo 静态文件目录
+    |-- config.toml  // Hugo 配置文件
+    `-- README.org   //
+  #+end_example
+
+* 流程
+  Push 触发Github Action, Action 执行下面流程:
+  1. 下载clay9/emacs.d
+  2. 执行clay9/emacs.d/script/init-for-script.el
+     把org 文件转为hugo markdown 文件
+  3. 保存hugo markdown 文件到branch: 'markdown'
+     保存的原因在于要使用Hugo 的.GitInfo 追踪文件变更历史
+  4. 执行Hugo 的编译
+  5. 执行Hugo 的发布
+     发布到branch: gh-pages
