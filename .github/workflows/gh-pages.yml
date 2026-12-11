@@ -43,7 +43,7 @@ jobs:
           emacs -Q --script "$HOME/.emacs.d/script/init-for-script.el"
           echo "ls -alR content" && ls -alR content
           rm -rf "$HOME/.emacs.d"
-          rm -rf org draft
+          rm -rf org draft .gitignore .github
 
       - name: Sync Hugo project to markdown
         run: |
