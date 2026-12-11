@@ -1,11 +1,5 @@
 #+title: 个人思考
-#+hugo_front_matter_format: yaml
-#+begin_src yaml :front_matter_extra t
-  params:
-  bookFlatSection: false
-  bookIcon: lightbulb
-  bookCollapseSection: true
-#+end_src
+#+hugo_icon: lightbulb
 
 
 工具会迭代, 概念会过时, 思想才会短暂的永恒!

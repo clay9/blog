@@ -1,11 +1,5 @@
 #+title: 软件工程
-#+hugo_front_matter_format: yaml
-#+begin_src yaml :front_matter_extra t
-  params:
-  bookFlatSection: true
-  bookIcon: tools
-  bookCollapseSection: false
-#+end_src
+#+hugo_icon: tools
 
 
 对于工具类软件, 没有必要深入掌握其所有细节, 应根据实际使用频率和需求投入学习成本.

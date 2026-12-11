@@ -1,16 +1,16 @@
 * 目录说明
-  | path        | desc         |
-  |-------------+--------------|
-  | org         | blog org源码 |
-  |-------------+--------------|
-  | static      | hugo静态文件 |
-  |-------------+--------------|
-  | config.toml | hugo配置文件 |
-  |-------------+--------------|
+  #+begin_example
+    |-- assets       // Hugo 资源目录, 包含图片等
+    |-- org          // blog 源码目录
+    |-- static       // Hugo 静态文件目录
+    |-- config.toml  // Hugo 配置文件
+    `-- README.org   //
+  #+end_example
 
 * 流程
-  push触发github action
-  - 下载 clay9/emacs.git
-  - 执行init-for-script.el, export org to md
-  - 执行hugo的编译, export md to html
-  - 执行hugo的发布
+  Push 触发Github Action, Action 执行下面流程:
+  1. 下载clay9/emacs.d
+  2. 执行clay9/emacs.d/script/init-for-script.el
+     把org 文件转为hugo markdown 文件
+  3. 执行Hugo 的编译
+  4. 执行Hugo 的发布

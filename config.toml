@@ -1,6 +1,8 @@
 baseURL = "https://clay9.github.io/blog"
 title = "飘"
 theme = "hugo-book"
+defaultContentLanguage = "zh"
+languageCode = "zh-cn"
 
 [markup.goldmark.renderer]
 unsafe = true
@@ -8,3 +10,6 @@ unsafe = true
 [markup.highlight]
 codeFences = true
 style = 'manni'
+
+[params]
+   BookBreadcrumbs = true
