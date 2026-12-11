@@ -1,5 +1,4 @@
 #+title: Rime 输入法
-#+hugo_custom_front_matter: :bookCollapseSection false
 
 * 为什么需要
   1. emacs 中英文切换

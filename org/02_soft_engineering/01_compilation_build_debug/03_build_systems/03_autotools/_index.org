@@ -1,9 +1,4 @@
 #+title: [弃用] Autotools
-#+hugo_front_matter_format: yaml
-#+begin_src yaml :front_matter_extra t
-  params:
-    bookCollapseSection: false
-#+end_src
 
 * 为什么需要autotools
    Makefile固然可以帮助make完成它的使命，但要承认的是，编写Makefile确实不是一件轻松的事，尤其对于一个较大的项目而言更是如此。
