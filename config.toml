@@ -4,7 +4,6 @@ theme = "hugo-book"
 
 defaultContentLanguage = "zh"
 languageCode = "zh-cn"
-enableGitInfo = true
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -16,8 +15,3 @@ enableGitInfo = true
 [params]
   BookBreadcrumbs = true
   BookPageLinks = true
-
-  BookRepo = 'https://github.com/clay9/blog'
-  BookLastChangeLink = '{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}'
-
-  BookDateFormat = "2006-01-02"
