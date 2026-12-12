@@ -1,7 +1,7 @@
 +++
 title = "Emacs lisp"
 draft = false
-weight = 2
+weight = 11
 bookCollapseSection = false
 +++
 
