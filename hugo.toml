@@ -1,4 +1,4 @@
-baseURL = "https://clay9.github.io/blog"
+baseURL = "{{BASE_URL}}"
 title = "飘"
 theme = "hugo-book"
 
@@ -17,5 +17,5 @@ enableGitInfo = true
   BookBreadcrumbs = true
   BookPageLinks = true
 
-  BookRepo = 'https://github.com/clay9/blog/'
+  BookRepo = "{{BOOK_REPO}}"
   BookLastChangeLink = '{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}'

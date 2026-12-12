@@ -52,6 +52,22 @@ jobs:
           echo "Markdown repository:"
           git -C markdown rev-parse --show-toplevel
 
+      - name: Generate Hugo.toml
+        working-directory: markdown
+        env:
+          REPOSITORY: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          REPO_NAME="${REPOSITORY#*/}"
+          if [ "$REPO_NAME" = "${OWNER}.github.io" ]; then
+            BASE_URL="https://${OWNER}.github.io/"
+          else
+            BASE_URL="https://${OWNER}.github.io/${REPO_NAME}/"
+          fi
+          REPO_URL="https://github.com/${REPOSITORY}/"
+          sed -i "s|{{BASE_URL}}|${BASE_URL}|g" hugo.toml
+          sed -i "s|{{BOOK_REPO}}|${REPO_URL}|g" hugo.toml
+
       - name: Commit && Push markdown
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
