@@ -3,7 +3,7 @@
     |-- assets       // Hugo 资源目录, 包含图片等
     |-- org          // blog 源码目录
     |-- static       // Hugo 静态文件目录
-    |-- config.toml  // Hugo 配置文件
+    |-- hugo.toml  // Hugo 配置文件
     `-- README.org   //
   #+end_example
 
